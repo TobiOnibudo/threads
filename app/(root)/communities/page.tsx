@@ -1,4 +1,4 @@
-import { currentUser } from "@clerk/nextjs"
+import { currentUser } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
 import { fetchUser } from "@/lib/actions/user.actions"
 import { fetchCommunities } from "@/lib/actions/community.actions"
@@ -7,10 +7,11 @@ import Searchbar from "@/components/shared/Searchbar"
 import Pagination from "@/components/shared/Pagination"
 
 async function  Page( {
-  searchParams,
+  searchParams: searchParamsPromise,
 }: {
-  searchParams: { [key: string]: string | undefined };
+  searchParams: Promise<{ [key: string]: string | undefined }>;
 }) {
+  const searchParams = await searchParamsPromise;
   const user = await currentUser()
 
   if(!user) return null

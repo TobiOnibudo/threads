@@ -2,10 +2,11 @@ import ThreadCard from "@/components/cards/ThreadCard";
 import Comment from "@/components/forms/Comment";
 import { fetchThreadById } from "@/lib/actions/thread.actions";
 import { fetchUser } from "@/lib/actions/user.actions";
-import { currentUser } from "@clerk/nextjs";
+import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-async function Page ({params} : {params : {id: string}}  )
+async function Page ({params: paramsPromise} : {params : Promise<{id: string}>}  )
 {
+    const params = await paramsPromise;
 
     if (!params.id) return null;
     

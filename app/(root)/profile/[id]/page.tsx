@@ -1,4 +1,4 @@
-import { currentUser } from "@clerk/nextjs"
+import { currentUser } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
 import { fetchUser } from "@/lib/actions/user.actions"
 import ProfileHeader from "@/components/shared/ProfileHeader"
@@ -7,7 +7,8 @@ import { profileTabs } from "@/constants"
 import Image from "next/image";
 import ThreadsTab from "@/components/shared/ThreadsTab"
 
-async function  Page({params} : {params : {id : string}}) {
+async function  Page({params: paramsPromise} : {params : Promise<{id : string}>}) {
+    const params = await paramsPromise;
     const user = await currentUser()
 
     if(!user) return null
