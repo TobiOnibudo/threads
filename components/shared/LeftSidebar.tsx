@@ -1,14 +1,13 @@
 'use client'
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { sidebarLinks } from "@/constants";
 import Link from "next/link";
 import Image from "next/image";
-import { SignOutButton, SignedIn } from "@clerk/nextjs";
+import { SignOutButton, Show } from "@clerk/nextjs";
 
 
 function LeftSidebar(){
-  const router = useRouter();
   const pathname = usePathname();
 
     return (
@@ -37,8 +36,8 @@ function LeftSidebar(){
         </div>
           
         <div className="mt-10 px-6">
-          <SignedIn>
-              <SignOutButton signOutCallback={() =>router.push('/sign-in')}>
+          <Show when="signed-in">
+              <SignOutButton redirectUrl="/sign-in">
                   <div className="flex cursor-pointer gap-4 p-4">
                       <Image 
                       src="/assets/logout.svg"
@@ -51,7 +50,7 @@ function LeftSidebar(){
 
                   </div>
               </SignOutButton>
-          </SignedIn>
+          </Show>
         </div>
 
       </section>

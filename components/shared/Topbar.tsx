@@ -1,5 +1,5 @@
-import { OrganizationSwitcher, SignOutButton, SignedIn } from "@clerk/nextjs"
-import { dark } from "@clerk/themes"
+import { OrganizationSwitcher, SignOutButton, Show } from "@clerk/nextjs"
+import { dark } from "@clerk/ui/themes"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -13,7 +13,7 @@ function Topbar(){
 
         <div className="flex items-center gap-1">
             <div className="block md:hidden">
-                <SignedIn>
+                <Show when="signed-in">
                     <SignOutButton >
                         <div className="flex cursor-pointer">
                             <Image 
@@ -24,12 +24,12 @@ function Topbar(){
                             />
                         </div>
                     </SignOutButton>
-                </SignedIn>
+                </Show>
             </div>
             <OrganizationSwitcher
             appearance={
                 {
-                    baseTheme:dark,
+                    theme:dark,
                     elements: {
                         organizationSwitcherTrigger : "py-2 px-4",
                     }
