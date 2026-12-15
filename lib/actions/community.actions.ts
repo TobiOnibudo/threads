@@ -282,19 +282,21 @@ export async function deleteCommunity(communityId: string) {
       throw new Error("Community not found");
     }
 
-    // Delete all threads associated with the community
-    await Thread.deleteMany({ community: communityId });
-
-    // Find all users who are part of the community
-    const communityUsers = await User.find({ communities: communityId });
-
-    // Remove the community from the 'communities' array for each user
-    const updateUserPromises = communityUsers.map((user) => {
-      user.communities.pull(communityId);
-      return user.save();
-    });
-
-    await Promise.all(updateUserPromises);
+    // References store MongoDB IDs, while communityId is the external ID.
+    const communityObjectId = deletedCommunity._id;
+    const threads = await Thread.find({ community: communityObjectId }).select("_id");
+    const threadIds = threads.map((thread) => thread._id);
+    let parentIds = threadIds.map((id) => id.toString());
+    while (parentIds.length > 0) {
+      const replies = await Thread.find({ parentId: { $in: parentIds } }).select("_id");
+      threadIds.push(...replies.map((reply) => reply._id));
+      parentIds = replies.map((reply) => reply._id.toString());
+    }
+    await Thread.deleteMany({ _id: { $in: threadIds } });
+    await User.updateMany(
+      { $or: [{ communities: communityObjectId }, { threads: { $in: threadIds } }] },
+      { $pull: { communities: communityObjectId, threads: { $in: threadIds } } }
+    );
 
     return deletedCommunity;
   } catch (error) {
