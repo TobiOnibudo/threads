@@ -23,10 +23,10 @@ export const ourFileRouter = {
       // This code RUNS ON YOUR SERVER after upload
       console.log("Upload complete for userId:", metadata.userId);
  
-      console.log("file url", file.url);
+      console.log("file url", file.ufsUrl);
  
       // !!! Whatever is returned here is sent to the clientside `onClientUploadComplete` callback
-      return {url : file.url , uploadedBy: metadata.userId };
+      return {url : file.ufsUrl , uploadedBy: metadata.userId };
     }),
 } satisfies FileRouter;
  

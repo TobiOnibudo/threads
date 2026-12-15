@@ -15,8 +15,8 @@
     "@radix-ui/react-label": "^2.0.2",
     "@radix-ui/react-slot": "^1.0.2",
     "@radix-ui/react-tabs": "^1.0.4",
-    "@uploadthing/react": "^6.4.4",
-    "@uploadthing/shared": "^6.6.0",
+    "@uploadthing/react": "^7.3.3",
+    "@uploadthing/shared": "^7.1.10",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "lucide-react": "^0.365.0",
@@ -28,7 +28,7 @@
     "svix": "^1.21.0",
     "tailwind-merge": "^2.2.2",
     "tailwindcss-animate": "^1.0.7",
-    "uploadthing": "^6.9.0",
+    "uploadthing": "^7.7.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -46,8 +46,7 @@
     "node": "26.x"
   },
   "overrides": {
-    "@effect/schema": {
-      "effect": "3.4.8"
-    }
+    "effect": "3.22.6",
+    "@effect/platform": "0.97.2"
   }
 }
