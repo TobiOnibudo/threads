@@ -88,8 +88,8 @@ const AccountProfile = ({user,btnTitle} : Props) => {
           {
             const uploadedFile = imgRes[0] 
 
-           if (uploadedFile.url) {
-            values.profile_photo = uploadedFile.url;
+           if (uploadedFile.ufsUrl) {
+            values.profile_photo = uploadedFile.ufsUrl;
           }
         }
       }
